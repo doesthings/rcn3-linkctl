@@ -1,32 +1,17 @@
 # RC-N3 Link Control
 
-A small companion app for RC-N3 pilots.  It talks to the flight
-application already on your phone and applies the radio-link region you
-choose — worldwide (FCC) or Europe (CE) — through the flight app's own
-link service.  No accounts, no servers, no serial numbers.
+[![CI](https://github.com/doesthings/rcn3-linkctl/actions/workflows/ci.yml/badge.svg)](https://github.com/doesthings/rcn3-linkctl/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/doesthings/rcn3-linkctl)](https://github.com/doesthings/rcn3-linkctl/releases/latest)
 
-The full story (including the patcher that adds the same control inside
-the flight app) lives in the companion repository:
-**doesthings/openfccrcn3** — this app is the standalone front-end.
+A small companion app for RC-N3 pilots. It applies the radio-link region you
+choose — **worldwide (FCC)** or **Europe (CE)** — through the flight app's
+own local link service. No accounts, no servers, no serial numbers, fully
+offline.
 
-## What it does
-
-* Shows whether the flight app is installed.
-* **Worldwide region (FCC)** — applies the full-power profile.
-* **Europe region (CE)** — applies the reduced-power profile.
-* Both writes are computed locally and sent over the flight app's local
-  link (loopback port `40009`, abstract socket fallback).  The burst is
-  `arm, guard, region, region, arm`, sent twice — fire-and-forget, no
-  replies are read.
-
-## Build
-
-```sh
-./scripts/build.sh
-```
-
-No Gradle needed: plain `javac` + `aapt2` + `d8`, signed with a local
-keystore.  Requires a JDK and Android SDK build-tools.
+Prefer control *inside* the flight app (auto-apply at startup + floating
+toggle)? Use the patcher instead:
+[doesthings/openfccrcn3](https://github.com/doesthings/openfccrcn3) — this
+app is the standalone front-end for the same mechanism.
 
 ## Screenshots
 
@@ -36,16 +21,40 @@ keystore.  Requires a JDK and Android SDK build-tools.
 
 ![Patch guide](docs/screenshots/guide.png)
 
-## Install
+## Download & install
+
+Grab `linkctl-control.apk` from the
+[latest release](https://github.com/doesthings/rcn3-linkctl/releases/latest),
+then:
 
 ```sh
-adb install app/build/linkctl-control.apk
+adb install linkctl-control.apk
 ```
 
-Open the flight app with the aircraft connected, then use the buttons
-here (or the floating toggle inside the patched flight app).
+Open the flight app with the aircraft connected, come back here, and tap a
+region button. The result line confirms delivery (`FCC applied — 10 frames
+delivered.`).
+
+## What it does
+
+- Shows whether the flight app is installed.
+- **Worldwide region (FCC)** — full-power profile.
+- **Europe region (CE)** — reduced-power profile.
+- Each write is computed locally and sent over the flight app's local link
+  (`127.0.0.1:40009`, abstract-socket fallback): a five-frame burst
+  (`arm, guard, region, region, arm`) sent twice, fire-and-forget.
+
+## Build from source
+
+```sh
+./scripts/build.sh
+```
+
+No Gradle: plain `javac` + `aapt2` + `d8`, signed with a local keystore.
+Requires a JDK and Android SDK build-tools. CI builds the APK on every push
+and attaches it to the workflow run; releases carry the signed APK.
 
 ## Safety
 
-Radio limits are set by law.  Only select a region you are legally allowed
-to operate in.  This project is not affiliated with or endorsed by DJI.
+Radio limits are set by law — only select a region you are legally allowed
+to operate in. Not affiliated with or endorsed by DJI.
