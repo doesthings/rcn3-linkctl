@@ -28,6 +28,14 @@ the flight app) lives in the companion repository:
 No Gradle needed: plain `javac` + `aapt2` + `d8`, signed with a local
 keystore.  Requires a JDK and Android SDK build-tools.
 
+## Screenshots
+
+![Main screen](docs/screenshots/main.png)
+
+![Region details](docs/screenshots/region.png)
+
+![Patch guide](docs/screenshots/guide.png)
+
 ## Install
 
 ```sh
