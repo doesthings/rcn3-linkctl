@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RC-N3 Link Control</string>
+    <string name="app_subtitle">Region control for the RC-N3 controller</string>
+    <string name="action_fcc">Worldwide region (FCC)</string>
+    <string name="action_ce">Europe region (CE)</string>
+    <string name="action_region">Region details</string>
+    <string name="action_guide">How patching works</string>
+    <string name="region_title">Link region</string>
+    <string name="guide_title">How patching works</string>
+    <string name="applying">Sending region write…</string>
+    <string name="applied">%1$s applied - %2$d frames delivered.</string>
+    <string name="partial">Only %1$d frames delivered. Is the flight app open with the aircraft connected?</string>
+    <string name="no_link">No link found. Open the flight app, connect the aircraft, then try again.</string>
+    <string name="flight_installed">Flight app installed</string>
+    <string name="flight_missing">Flight app not found</string>
+    <string name="flight_hint">Connected aircraft region can be written now.</string>
+    <string name="footer_note">Use only a region you are legally allowed to operate in.</string>
+    <string name="region_body">The flight controller chooses a radio profile by region. Worldwide (FCC) allows the full power table; Europe (CE) reduces it. This app writes that choice through the flight app own link service - the same burst a patched flight app sends at startup.</string>
+    <string name="region_note">The choice persists in the aircraft. Re-apply after a firmware update or if the profile reverts.</string>
+    <string name="guide_body">Patch the flight app you already own with the companion patcher. The patcher edits your APK in place: it adds a small module that applies the region at startup, keeps it applied while you fly, and adds this control screen plus a floating toggle. Nothing vendor-authored is distributed; your copy stays yours, re-signed with a key you control. Download the stock app from the vendor, run the patcher, uninstall the stock app, then install the patched build.</string>
+</resources>
